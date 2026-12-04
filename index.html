@@ -41,8 +41,8 @@
 <div class="footer">SpendTrack · Each account has private data. Automatic bank feeds are not enabled by this app. They require a separate eligible, authorized financial-data integration.</div>
 </main>
 <script>
-const SUPABASE_URL="PASTE_YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY="PASTE_YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL="https://uvixxhnhruagarxwpukl.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_8Pn1ithLD6X7Qg6DolmTzQ_43W_tUFS";
 const configured=!SUPABASE_URL.startsWith("PASTE_")&&!SUPABASE_ANON_KEY.startsWith("PASTE_");
 let sb=null, transactions=[], monthlyBudget=0, channel=null;
 const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2}), today=()=>new Date().toISOString().slice(0,10);
