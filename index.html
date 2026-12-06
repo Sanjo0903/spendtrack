@@ -51,7 +51,17 @@ function showAuth(){ $('authView').classList.remove('hidden');$('appView').class
 function showApp(user){$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('userEmail').textContent=user.email||''}
 async function authAction(mode){msg('authMsg','');if(!configured){msg('authMsg','Setup required: add your Supabase project URL and anon key in index.html first.');return}
 const email=$('email').value.trim(),password=$('password').value;if(!email||!password){msg('authMsg','Enter your email and password.');return}
-let r=mode==='signup'?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+
+let r = mode === 'signup'
+  ? await sb.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: window.location.origin + window.location.pathname
+      }
+    })
+  : await sb.auth.signInWithPassword({ email, password });
+
 if(r.error){msg('authMsg',r.error.message);return}if(mode==='signup'&&!r.data.session){msg('authMsg','Account created. Check your email to confirm, then sign in.');return}if(r.data.user){await enterApp(r.data.user)}}
 $('signIn').onclick=()=>authAction('signin');$('signUp').onclick=()=>authAction('signup');
 $('signOut').onclick=async()=>{if(sb)await sb.auth.signOut();if(channel)await sb.removeChannel(channel);showAuth()};
